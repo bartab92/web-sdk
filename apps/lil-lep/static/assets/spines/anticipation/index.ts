@@ -1,4 +1,4 @@
-import { createAsset } from 'pixi-svelte';
+
 
 import img from './anticipation.webp?raw';
 import rawAtlas from './anticipation.atlas?raw';

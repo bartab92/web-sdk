@@ -274,3 +274,19 @@ export default {
 		preload: true,
 	},
 } as const;
+export type AssetEntry = {
+	type: 'spine' | 'sprites' | 'sprite' | 'spriteSheet' | 'font' | 'audio';
+	src: string | { atlas: string; skeleton: string; scale?: number };
+	preload?: boolean;
+};
+
+export function createAsset<T extends AssetEntry>(key: string, entry: T) {
+	return {
+		key,
+		...entry,
+	};
+}
+
+export function createAssets(manifest: Record<string, AssetEntry>) {
+	return Object.entries(manifest).map(([key, entry]) => createAsset(key, entry));
+}
