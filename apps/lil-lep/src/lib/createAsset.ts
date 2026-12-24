@@ -6,4 +6,4 @@ export type AssetSpec = {
 
 export function createAsset<T extends AssetSpec>(spec: T): T {
 	return spec;
-}
+};
