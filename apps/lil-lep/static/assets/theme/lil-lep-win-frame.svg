@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff4a8"/><stop offset=".3" stop-color="#ffcc3e"/><stop offset=".7" stop-color="#b76a0e"/><stop offset="1" stop-color="#ffea82"/></linearGradient>
+    <linearGradient id="green" x2="0" y2="1"><stop stop-color="#21a855"/><stop offset=".5" stop-color="#064725"/><stop offset="1" stop-color="#128442"/></linearGradient>
+  </defs>
+  <rect x="13" y="13" width="274" height="274" rx="38" fill="none" stroke="#06140d" stroke-width="22"/>
+  <rect x="17" y="17" width="266" height="266" rx="34" fill="none" stroke="url(#gold)" stroke-width="13"/>
+  <rect x="33" y="33" width="234" height="234" rx="23" fill="none" stroke="url(#green)" stroke-width="9"/>
+  <path d="M41 101V41h60m158 60V41h-60M41 199v60h60m158-60v60h-60" fill="none" stroke="#fff0a0" stroke-width="6" stroke-linecap="round"/>
+  <g fill="url(#gold)" stroke="#fff4b1" stroke-width="3">
+    <circle cx="42" cy="42" r="9"/><circle cx="258" cy="42" r="9"/><circle cx="42" cy="258" r="9"/><circle cx="258" cy="258" r="9"/>
+  </g>
+</svg>

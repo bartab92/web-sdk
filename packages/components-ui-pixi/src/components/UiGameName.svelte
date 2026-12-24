@@ -3,12 +3,14 @@
 
 	import { Text, REM } from 'pixi-svelte';
 	import { WHITE } from 'constants-shared/colors';
+	import { getUiTheme } from '../uiTheme';
 
 	type Props = {
 		name: string;
 	};
 
 	const props: Props = $props();
+	const theme = getUiTheme();
 	const reactiveDate = new SvelteDate();
 	const clock = $derived(
 		reactiveDate.toLocaleTimeString('en-US', {
@@ -23,7 +25,7 @@
 			fontSize: REM * 1.5,
 			fontWeight: '600',
 			lineHeight: REM * 2,
-			fill: WHITE,
+			fill: theme?.labelText ?? WHITE,
 		},
 	} as const;
 

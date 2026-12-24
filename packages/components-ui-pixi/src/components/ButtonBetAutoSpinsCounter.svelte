@@ -4,7 +4,9 @@
 	import { WHITE } from 'constants-shared/colors';
 
 	import { UI_BASE_SIZE } from '../constants';
+	import { getUiTheme } from '../uiTheme';
 
+	const theme = getUiTheme();
 	const fontSizeMultiplier = $derived.by(() => {
 		if (stateBet.autoSpinsCounter === Infinity) return 3;
 		if (stateBet.autoSpinsCounter > 99) return 1.5;
@@ -19,13 +21,16 @@
 		width={UI_BASE_SIZE * 0.9}
 		height={UI_BASE_SIZE * 0.9}
 		borderRadius={50}
+		backgroundColor={theme?.buttonBackground}
+		borderColor={theme?.buttonBorder}
+		borderWidth={theme?.buttonBorderWidth}
 	/>
 	<Text
 		anchor={0.5}
 		text={stateBet.autoSpinsCounter === Infinity ? '∞' : stateBet.autoSpinsCounter}
 		style={{
 			fontFamily: 'proxima-nova',
-			fill: WHITE,
+			fill: theme?.buttonText ?? WHITE,
 			fontWeight: 'bold',
 			fontSize: fontSizeMultiplier * UI_BASE_SIZE * 0.2,
 		}}

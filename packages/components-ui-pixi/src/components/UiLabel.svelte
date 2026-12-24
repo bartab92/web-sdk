@@ -4,6 +4,7 @@
 
 	import UiSprite from './UiSprite.svelte';
 	import { UI_BASE_FONT_SIZE } from '../constants';
+	import { getUiTheme } from '../uiTheme';
 
 	type Props = {
 		label: string;
@@ -13,17 +14,18 @@
 	};
 
 	const props: Props = $props();
+	const theme = getUiTheme();
 
 	const labelStyle = {
 		fontFamily: 'proxima-nova',
 		fontSize: UI_BASE_FONT_SIZE,
-		fill: WHITE,
+		fill: theme?.labelText ?? WHITE,
 	} as const;
 
 	const valueStyle = {
 		fontFamily: 'proxima-nova',
 		fontSize: UI_BASE_FONT_SIZE,
-		fill: WHITE,
+		fill: theme?.labelText ?? WHITE,
 	} as const;
 </script>
 

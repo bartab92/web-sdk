@@ -23,7 +23,7 @@
 	setContext();
 </script>
 
-{#snippet template(args: TemplateArgs<any>, _context: StoryContext<any>)}
+{#snippet template(args: TemplateArgs<any>)}
 	<StoryGameTemplate
 		skipLoadingScreen={args.skipLoadingScreen}
 		action={async () => {
@@ -31,16 +31,26 @@
 		}}
 	>
 		<StoryLocale lang="en">
-			<Game />
+			<Game disableAudio />
 		</StoryLocale>
 	</StoryGameTemplate>
 {/snippet}
 
 <Story name="component (loadingScreen)">
 	<StoryLocale lang="en">
-		<Game />
+		<Game disableAudio />
 	</StoryLocale>
 </Story>
+
+<Story
+	name="preview"
+	args={templateArgs({
+		skipLoadingScreen: true,
+		data: {},
+		action: async () => {},
+	})}
+	{template}
+/>
 
 <Story
 	name="preSpin"
@@ -55,7 +65,7 @@
 			});
 		},
 	})}
-	template={template as any}
+	{template}
 />
 
 <Story

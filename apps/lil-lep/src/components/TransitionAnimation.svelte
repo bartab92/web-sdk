@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { SpineProvider, SpineTrack } from 'pixi-svelte';
+	import { onDestroy, onMount } from 'svelte';
+	import { Sprite } from 'pixi-svelte';
 	import { getContext } from '../game/context';
 
 	type Props = {
@@ -8,19 +9,22 @@
 
 	const props: Props = $props();
 	const context = getContext();
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	onMount(() => {
+		timer = setTimeout(props.oncomplete, 650);
+	});
+
+	onDestroy(() => {
+		if (timer) clearTimeout(timer);
+	});
 </script>
 
-<SpineProvider
-	key="transition"
+<Sprite
+	key="themeTransition"
+	anchor={0.5}
 	x={context.stateLayoutDerived.canvasSizes().width * 0.5}
 	y={context.stateLayoutDerived.canvasSizes().height * 0.5}
-	height={context.stateLayoutDerived.canvasSizes().height * 1.7}
->
-	<SpineTrack
-		trackIndex={0}
-		animationName={'animation'}
-		listener={{
-			complete: props.oncomplete,
-		}}
-	/>
-</SpineProvider>
+	width={context.stateLayoutDerived.canvasSizes().width * 0.9}
+	height={context.stateLayoutDerived.canvasSizes().height * 0.9}
+/>

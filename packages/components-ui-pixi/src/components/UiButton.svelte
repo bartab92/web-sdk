@@ -7,6 +7,7 @@
 	import type { Snippet } from 'svelte';
 	import { i18nDerived } from '../i18n/i18nDerived';
 	import { UI_BASE_FONT_SIZE } from '../constants';
+	import { getUiTheme } from '../uiTheme';
 
 	type Props = Omit<ButtonProps, 'children'> & {
 		icon: ButtonIcon;
@@ -23,6 +24,7 @@
 		children: childrenFromParent,
 		...buttonProps
 	}: Props = $props();
+	const theme = getUiTheme();
 </script>
 
 <Button {...buttonProps}>
@@ -32,16 +34,18 @@
 			anchor={0.5}
 			width={buttonProps.sizes.width}
 			height={buttonProps.sizes.height}
-			backgroundColor={variant === 'dark' ? 0x000000 : 0xffffff}
+			backgroundColor={variant === 'dark'
+				? (theme?.buttonBackground ?? 0x000000)
+				: (theme?.buttonLightBackground ?? 0xffffff)}
 			{...buttonProps.disabled
 				? {
-						backgroundColor: 0xaaaaaa,
+						backgroundColor: theme?.disabledBackground ?? 0xaaaaaa,
 					}
 				: {}}
 			{...active
 				? {
 						borderWidth: 10,
-						borderColor: variant === 'dark' ? 0xffffff : 0x000000,
+						borderColor: theme?.activeBorder ?? (variant === 'dark' ? 0xffffff : 0x000000),
 					}
 				: {}}
 		/>
@@ -57,7 +61,10 @@
 				fontFamily: 'proxima-nova',
 				fontWeight: '600',
 				fontSize: UI_BASE_FONT_SIZE * 0.9,
-				fill: variant === 'dark' ? 0xffffff : 0x000000,
+				fill:
+					variant === 'dark'
+						? (theme?.buttonText ?? 0xffffff)
+						: (theme?.buttonLightText ?? 0x000000),
 			}}
 		/>
 

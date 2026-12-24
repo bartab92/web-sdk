@@ -7,12 +7,14 @@
 	import { UI_BASE_FONT_SIZE, UI_BASE_SIZE } from '../constants';
 	import { getContext } from '../context';
 	import { i18nDerived } from '../i18n/i18nDerived';
+	import { getUiTheme } from '../uiTheme';
 
 	const props: Partial<Omit<ButtonProps, 'children'>> = $props();
 	const { stateXstateDerived, eventEmitter } = getContext();
 	const sizes = { width: UI_BASE_SIZE, height: UI_BASE_SIZE };
 	const disabled = $derived(!stateXstateDerived.isIdle());
 	const active = $derived(stateBetDerived.activeBetMode()?.type === 'activate');
+	const theme = getUiTheme();
 
 	const openModal = () => (stateModal.modal = { name: 'buyBonus' });
 	const disableActiveBetMode = () => (stateBet.activeBetModeKey = 'BASE');
@@ -57,13 +59,13 @@
 			height={sizes.height}
 			{...disabled
 				? {
-						backgroundColor: 0xaaaaaa,
+						backgroundColor: theme?.disabledBackground ?? 0xaaaaaa,
 					}
 				: {}}
 			{...active
 				? {
 						borderWidth: 10,
-						borderColor: 0xffffff,
+						borderColor: theme?.activeBorder ?? 0xffffff,
 					}
 				: {}}
 		/>
@@ -79,7 +81,7 @@
 				fontFamily: 'proxima-nova',
 				fontWeight: '600',
 				fontSize: UI_BASE_FONT_SIZE * 0.9,
-				fill: 0xffffff,
+				fill: theme?.buttonText ?? 0xffffff,
 			}}
 		/>
 	{/snippet}

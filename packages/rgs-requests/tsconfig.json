@@ -1,5 +1,10 @@
 {
 	"extends": "config-ts/base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"allowImportingTsExtensions": false,
+		"ignoreDeprecations": "6.0"
+	},
 	"include": ["."],
 	"exclude": ["dist", "build", "node_modules"]
 }

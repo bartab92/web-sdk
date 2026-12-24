@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import Symbol from '../components/Symbol.svelte';
 
 	const { Story } = defineMeta({
 		title: 'Components/<Symbol>',
@@ -17,7 +18,6 @@
 	import { Container, Text } from 'pixi-svelte';
 	import { StoryPixiApp } from 'components-storybook';
 
-	import Symbol from '../components/Symbol.svelte';
 	import { SYMBOL_STATES } from '../game/types';
 	import assets from '../game/assets';
 

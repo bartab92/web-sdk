@@ -7,7 +7,7 @@ const config: StorybookConfig = {
 		name: '@storybook/sveltekit',
 		options: {},
 	},
-	staticDirs: ['../static'],
+	staticDirs: [{ from: '../static', to: '/static' }],
 };
 
 export default config;

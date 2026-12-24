@@ -5,24 +5,16 @@
 </script>
 
 <script lang="ts">
+	import { getUiTheme } from '../uiTheme';
+
 	const props: Props = $props();
+	const theme = getUiTheme();
 </script>
 
-<Rectangle borderRadius={50} {...props} />
-
-<!-- ADD YOUR DESIGN -->
-
-<!-- <script lang="ts" module>
-	import { Sprite, type SpriteProps } from 'pixi-svelte';
-	import type { sharedAssetsPixi } from 'constants-shared/assets';
-
-	export type Props = SpriteProps & {
-		key: keyof typeof sharedAssetsPixi;
-	};
-</script>
-
-<script lang="ts">
-	const props: Props = $props();
-</script>
-
-<Sprite {...props} /> -->
+<Rectangle
+	borderRadius={50}
+	{...props}
+	backgroundColor={props.backgroundColor ?? theme?.buttonBackground}
+	borderColor={props.borderColor ?? theme?.buttonBorder}
+	borderWidth={props.borderWidth ?? theme?.buttonBorderWidth}
+/>

@@ -1,0 +1,38 @@
+{
+	"frames": {
+		"coin-clover.png": {
+			"frame": { "x": 0, "y": 0, "w": 128, "h": 128 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 128 },
+			"sourceSize": { "w": 128, "h": 128 }
+		},
+		"coin-pot.png": {
+			"frame": { "x": 128, "y": 0, "w": 128, "h": 128 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 128 },
+			"sourceSize": { "w": 128, "h": 128 }
+		},
+		"coin-lucky.png": {
+			"frame": { "x": 256, "y": 0, "w": 128, "h": 128 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 128 },
+			"sourceSize": { "w": 128, "h": 128 }
+		},
+		"coin-emerald.png": {
+			"frame": { "x": 384, "y": 0, "w": 128, "h": 128 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 128, "h": 128 },
+			"sourceSize": { "w": 128, "h": 128 }
+		}
+	},
+	"meta": {
+		"image": "lil-lep-coins.png",
+		"format": "RGBA8888",
+		"size": { "w": 512, "h": 128 },
+		"scale": "1"
+	}
+}

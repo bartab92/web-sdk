@@ -1,0 +1,94 @@
+{
+	"frames": {
+		"theme-H1.png": {
+			"frame": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-H2.png": {
+			"frame": { "x": 256, "y": 0, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-H3.png": {
+			"frame": { "x": 512, "y": 0, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-H4.png": {
+			"frame": { "x": 768, "y": 0, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-H5.png": {
+			"frame": { "x": 0, "y": 256, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-L1.png": {
+			"frame": { "x": 256, "y": 256, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-L2.png": {
+			"frame": { "x": 512, "y": 256, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-L3.png": {
+			"frame": { "x": 768, "y": 256, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-L4.png": {
+			"frame": { "x": 0, "y": 512, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-L5.png": {
+			"frame": { "x": 256, "y": 512, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-W.png": {
+			"frame": { "x": 512, "y": 512, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		},
+		"theme-S.png": {
+			"frame": { "x": 768, "y": 512, "w": 256, "h": 256 },
+			"rotated": false,
+			"trimmed": false,
+			"spriteSourceSize": { "x": 0, "y": 0, "w": 256, "h": 256 },
+			"sourceSize": { "w": 256, "h": 256 }
+		}
+	},
+	"meta": {
+		"image": "lil-lep-symbols.png",
+		"format": "RGBA8888",
+		"size": { "w": 1024, "h": 768 },
+		"scale": "1"
+	}
+}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SpineProvider, SpineTrack, Container, Sprite } from 'pixi-svelte';
+	import { Container, Rectangle, Sprite } from 'pixi-svelte';
 	import { FadeContainer, LoadingProgress } from 'components-pixi';
 	import { MainContainer } from 'components-layout';
 
@@ -24,19 +24,29 @@
 			x={context.stateLayoutDerived.mainLayout().width * 0.5}
 			y={context.stateLayoutDerived.mainLayout().height * 0.5}
 		>
-			<SpineProvider key="loader" width={300}>
-				<SpineTrack trackIndex={0} animationName={'title_screen'} loop timeScale={3} />
-			</SpineProvider>
+			<Sprite key="themeLogo" anchor={0.5} width={480} height={158} />
 			{#if !context.stateApp.loaded}
 				<LoadingProgress y={250} width={1967 * 0.2} height={346 * 0.2}>
 					{#snippet background(sizes)}
-						<Sprite key="progressBarBackground.png" {...sizes} />
+						<Rectangle
+							{...sizes}
+							borderRadius={16}
+							backgroundColor={0x04180e}
+							borderColor={0xd8ad3d}
+							borderWidth={5}
+						/>
 					{/snippet}
 					{#snippet progress(sizes)}
-						<Sprite key="progressBar.png" {...sizes} />
+						<Rectangle {...sizes} borderRadius={12} backgroundColor={0x24a756} />
 					{/snippet}
 					{#snippet frame(sizes)}
-						<Sprite key="progressBarFrame.png" {...sizes} />
+						<Rectangle
+							{...sizes}
+							borderRadius={16}
+							backgroundAlpha={0}
+							borderColor={0xffe184}
+							borderWidth={3}
+						/>
 					{/snippet}
 				</LoadingProgress>
 			{/if}
@@ -53,3 +63,32 @@
 <FadeContainer show={loadingType === 'transition'}>
 	<TransitionAnimation oncomplete={props.onloaded} />
 </FadeContainer>
+
+<div class="production-logo-backdrop" aria-hidden="true"></div>
+<img
+	class="production-logo"
+	src="/static/assets/theme/art/sandy-cheeks-productions.gif"
+	alt="Sandy-Cheeks Productions"
+	draggable="false"
+/>
+
+<style>
+	.production-logo-backdrop,
+	.production-logo {
+		position: fixed;
+		inset: 0;
+		width: 100vw;
+		height: 100vh;
+	}
+
+	.production-logo-backdrop {
+		z-index: 1;
+		background: #000;
+	}
+
+	.production-logo {
+		z-index: 2;
+		object-fit: contain;
+		pointer-events: none;
+	}
+</style>

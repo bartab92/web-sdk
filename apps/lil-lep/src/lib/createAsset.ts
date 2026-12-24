@@ -4,6 +4,6 @@ export type AssetSpec = {
 	preload?: boolean;
 };
 
-export function createAsset<T extends AssetSpec>(spec: T): T {
+export function createAsset<T extends AssetSpec>(img: string, rawAtlas: string, spec: T): T {
 	return spec;
 };
